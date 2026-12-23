@@ -2,7 +2,7 @@
 // Update `imagesBaseUrl` to match your Cloudflare R2 / images bucket subdomain (no trailing slash).
 // Leave it as an empty string ("") to serve images locally from /assets/images/.
 window.SITE_CONFIG = {
-  imagesBaseUrl: "https://images.acooltoys.com"
+  imagesBaseUrl: "https://images.acooltoys.com/images"
 };
 
 /**
