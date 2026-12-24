@@ -193,8 +193,6 @@ function renderProducts() {
 
           <h3 data-open-sku="${p.sku}" class="catalog-card__title">${p.nameEn}</h3>
 
-          ${state.showCn ? `<p class="catalog-card__cn">${p.nameCn}</p>` : ''}
-
           <div class="catalog-card__footer">
             <div class="catalog-card__dims" title="${p.dims}">
               <span>Size:</span> ${p.dims}
@@ -234,7 +232,6 @@ function openModal(sku) {
   els.modalCatPill.dataset.catId = meta ? meta.id : 'all';
   els.modalCatPill.textContent = meta ? meta.label : p.cat;
   els.modalNameEn.textContent = p.nameEn;
-  els.modalNameCn.textContent = p.nameCn;
   els.modalSku.textContent = p.sku;
   els.modalDims.textContent = p.dims;
   els.modalSubcat.textContent = p.subcat;
