@@ -69,7 +69,7 @@ h2 { font-size: 28px; }
   .brand-tagline { display: none; }
   .header-media, .header-media img { max-height: 210px; }
   .nav-inner { display: block; }
-  .menu-toggle { display: block; padding: 14px 16px; }
+  .menu-toggle { display: block; }
   .nav-links { display: none; flex-direction: column; padding-bottom: 8px; }
   .nav-links.open { display: flex; }
   .nav-link { padding: 11px 4px; border-top: 1px solid rgba(255,255,255,.12); }
