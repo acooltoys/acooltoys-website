@@ -13,7 +13,7 @@
   --cat-teal: #0d9488;
 }
 
-.catalog-page {
+/* .catalog-page {
   background-color: var(--cat-cream);
   color: var(--cat-slate);
   -webkit-font-smoothing: antialiased;
@@ -22,7 +22,7 @@
 .catalog-page ::selection {
   background: rgba(212, 163, 115, 0.3);
   color: var(--cat-slate);
-}
+} */
 
 .wood-pattern {
   background-image: radial-gradient(rgba(212, 163, 115, 0.14) 1px, transparent 1px);
@@ -30,22 +30,22 @@
 }
 
 /* Override the unlayered tail rules in site.css for catalog pages */
-body.catalog-page {
+/* body.catalog-page {
   margin: 0;
   font-size: 16px;
   line-height: 1.7;
   background-color: #fff;
   color: var(--cat-slate);
   font-family: "Inter", sans-serif;
-}
-
+} */
+/* 
 .font-display {
   font-family: "Plus Jakarta Sans", "Montserrat", sans-serif;
-}
-
+} */
+/* 
 .font-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
+} */
 
 /* Toast Notification */
 .toast {
@@ -82,7 +82,7 @@ body.catalog-page {
   flex-shrink: 0;
 }
 
-/* Catalog Section */
+/* Catalog Section
 .catalog-section {
   max-width: 1280px;
   margin-inline: auto;
@@ -99,7 +99,7 @@ body.catalog-page {
   .catalog-section {
     padding: 64px 32px;
   }
-}
+} */
 
 .catalog-header {
   display: flex;
@@ -120,9 +120,8 @@ body.catalog-page {
   margin: 0;
   padding: 0;
   border: 0;
-  font-family: "Plus Jakarta Sans", "Patua One", sans-serif;
-  font-size: 30px;
-  font-weight: 800;
+  font-size: clamp(30px, 4vw, 40px);
+  /* font-weight: 400; */
   letter-spacing: -0.02em;
   color: var(--cat-slate);
 }
@@ -140,70 +139,106 @@ body.catalog-page {
   padding: 2px 6px;
   border-radius: 6px;
 }
+.inquiry-btn__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: block;
+}
 
 .catalog-actions {
-  display: flex;
+  display: inline-flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  align-self: flex-start;
 }
 
-.inquiry-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 0;
+.inquiry-btn,
+.visible-count-pill {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 16px;
   border-radius: 12px;
-  background: var(--cat-slate);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-  transition: background-color 0.2s ease, transform 0.15s ease;
-  white-space: nowrap;
-}
-
-.inquiry-btn:hover {
-  background: rgba(15, 23, 42, 0.9);
-}
-
-.inquiry-btn__icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.inquiry-btn__badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 20px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.inquiry-btn {
+  border: 1px solid var(--cat-slate);
+  background: var(--cat-slate);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.inquiry-btn .inquiry-btn__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: block;
+}
+
+.inquiry-btn__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
   padding: 0 6px;
   border-radius: 999px;
   background: #22c55e;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1;
+}
+
+.inquiry-btn:hover {
+  background: rgba(15, 23, 42, 0.9);
 }
 
 .visible-count-pill {
-  font-size: 14px;
-  font-weight: 600;
   color: var(--cat-wood-dark);
   background: #ffffff;
-  padding: 8px 16px;
-  border-radius: 12px;
   border: 1px solid rgba(212, 163, 115, 0.2);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  white-space: nowrap;
 }
 
-.visible-count-pill strong {
-  color: var(--cat-slate);
+@media (min-width: 768px) {
+  .catalog-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    align-self: flex-end;
+  }
+
+  .inquiry-btn {
+    min-width: 120px;
+  }
+}
+
+@media (min-width: 768px) {
+  .catalog-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    align-self: flex-end;
+  }
+
+  .inquiry-btn,
+  .visible-count-pill {
+    width: 100%;
+  }
 }
 
 /* Filter Controls */
@@ -899,100 +934,4 @@ body.catalog-page {
 .clear-cart-btn:hover {
   color: var(--cat-coral);
   border-color: var(--cat-coral);
-}
-
-/* Footer (Tailwind-free) */
-.catalog-footer {
-  background: rgba(244, 236, 226, 0.55);
-  border-top: 1px solid rgba(212, 163, 115, 0.25);
-  padding: 56px 0 40px;
-}
-
-.catalog-footer__inner {
-  max-width: 1280px;
-  margin-inline: auto;
-  padding: 0 16px;
-}
-
-@media (min-width: 640px) {
-  .catalog-footer__inner { padding-inline: 24px; }
-}
-
-@media (min-width: 1024px) {
-  .catalog-footer__inner { padding-inline: 32px; }
-}
-
-.catalog-footer__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid rgba(212, 163, 115, 0.2);
-}
-
-@media (min-width: 768px) {
-  .catalog-footer__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.catalog-footer__brand {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--cat-slate);
-}
-
-.catalog-footer__copy {
-  margin: 12px 0 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(15, 23, 42, 0.7);
-}
-
-.catalog-footer__heading {
-  margin: 0 0 10px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--cat-wood-dark);
-}
-
-.catalog-footer__list {
-  font-size: 14px;
-  color: rgba(15, 23, 42, 0.8);
-}
-
-.catalog-footer__list p {
-  margin: 0 0 4px;
-}
-
-.catalog-footer__lead {
-  font-weight: 600;
-}
-
-.catalog-footer__email-cn {
-  color: var(--cat-coral);
-  font-weight: 600;
-}
-
-.catalog-footer__web-link {
-  color: var(--cat-indigo);
-}
-
-.catalog-footer__bottom {
-  padding-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 12px;
-  color: rgba(15, 23, 42, 0.6);
-}
-
-.catalog-footer__bottom p {
-  margin: 0;
 }
