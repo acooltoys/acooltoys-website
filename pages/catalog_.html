@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACOOLTOY - Happy. Learning. Growing. | 2026 Product Catalog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            wood: {
+              light: '#F3E8D8',
+              DEFAULT: '#D4A373',
+              dark: '#A97C50',
+            },
+            slate: {
+              deep: '#2B2D42',
+            },
+            toy: {
+              coral: '#E76F51',
+              teal: '#2A9D8F',
+              amber: '#E9C46A',
+              sage: '#52796F',
+              indigo: '#457B9D',
+              berry: '#9D4EDD',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2B2D42;
+      font-family: 'Inter', sans-serif;
+    }
+    .wood-pattern {
+      background-image: radial-gradient(#D4A37322 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4A373;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A97C50;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-slate-deep antialiased selection:bg-wood/30 selection:text-slate-deep">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 bg-slate-deep text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium transition-all duration-300">
+    <svg class="w-5 h-5 text-toy-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-wood/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-wood to-wood-dark flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-lg md:text-xl tracking-tight text-slate-deep">ACOOL<span class="text-toy-coral">TOYS</span></div>
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-wood-dark">2026 Catalog</div>
+          </div>
+        </a>
+
+        <!-- Desktop Quick-Jump Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-deep/80">
+          <a href="#catalog" class="hover:text-toy-coral transition-colors">Catalog</a>
+          <a href="#intelligences" class="hover:text-toy-teal transition-colors">8 Intelligences</a>
+          <a href="#safety" class="hover:text-toy-sage transition-colors">Safety & Quality</a>
+          <a href="#contact" class="hover:text-toy-indigo transition-colors">Contact</a>
+        </nav>
+
+        <!-- Search & Actions -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 justify-end max-w-md">
+          <div class="relative flex-1 max-w-[240px] hidden sm:block">
+            <svg class="w-4 h-4 text-slate-deep/40 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              id="nav-search"
+              type="text"
+              placeholder="Search SKU or name..."
+              class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-wood/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:border-transparent transition-all placeholder:text-slate-deep/40"
+            />
+          </div>
+
+          <!-- Bilingual Toggle -->
+          <button
+            id="lang-toggle"
+            class="px-3 py-2 rounded-xl bg-white border border-wood/30 text-xs font-bold text-slate-deep hover:bg-wood-light/60 transition-colors shrink-0"
+            title="Toggle English / Bilingual Display"
+          >
+            EN+CN
+          </button>
+
+          <!-- Inquiry Cart Button -->
+          <button
+            id="open-cart-btn"
+            class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-deep text-white hover:bg-slate-deep/90 transition-all shadow-md shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span class="hidden md:inline text-sm font-semibold">Inquiry</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-toy-coral text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden wood-pattern border-b border-wood/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wood-light text-wood-dark text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-toy-coral animate-pulse"></span>
+            Official 2026 Product Manual
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-deep tracking-tight leading-[1.1]">
+            Happy. <span class="text-toy-coral">Learning.</span> <span class="text-toy-teal">Growing.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-deep/75 max-w-2xl leading-relaxed">
+            Crafted with natural wood and certified non-toxic eco-friendly coatings. Discover our complete 2026 collection of educational wooden toys designed in North America and manufactured by Zhejiang Xinyun Wood Industry Group Co., Ltd.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#catalog" class="px-6 py-3.5 rounded-2xl bg-slate-deep text-white font-semibold text-sm hover:bg-toy-coral transition-colors shadow-lg shadow-slate-deep/10 flex items-center gap-2">
+              Explore Full Catalog
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+            <button id="hero-open-cart" class="px-6 py-3.5 rounded-2xl bg-white border border-wood/40 text-slate-deep font-semibold text-sm hover:bg-wood-light/50 transition-colors">
+              View Inquiry List
+            </button>
+          </div>
+
+          <!-- Certifications Badges -->
+          <div class="pt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-deep/50 mb-2.5">Global Safety & Compliance Certifications</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">ASTM F963</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">EN71</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-toy-sage shadow-xs">FSC Certified</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">ISO 9001 / 14001</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">BSCI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">ICTI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">GSV</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-6 border border-wood/20 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-toy-coral/10 text-toy-coral flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-slate-deep">6</div>
+            <div class="text-sm font-medium text-slate-deep/65 mt-1">Product Series</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-wood/20 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-toy-teal/10 text-toy-teal flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <div id="stat-total-products" class="font-display text-3xl font-extrabold text-slate-deep">200+</div>
+            <div class="text-sm font-medium text-slate-deep/65 mt-1">Wooden Toys & SKUs</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-wood/20 shadow-sm hover:shadow-md transition-shadow col-span-2 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-toy-amber/20 text-wood-dark flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="font-display text-lg font-extrabold text-slate-deep">North America & Global</div>
+              <div class="text-sm text-slate-deep/65 mt-0.5">Vancouver, Canada HQ & Zhejiang Xinyun OEM Manufacturing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-display text-3xl font-extrabold text-slate-deep tracking-tight">2026 Product Catalog</h2>
+        <p class="text-slate-deep/65 mt-1 text-sm sm:text-base">Filter by series, subcategory, or search directly by SKU (e.g., <span class="font-mono text-xs bg-wood-light px-1.5 py-0.5 rounded">AC7648</span>, <span class="font-mono text-xs bg-wood-light px-1.5 py-0.5 rounded">DS2620</span>, <span class="font-mono text-xs bg-wood-light px-1.5 py-0.5 rounded">TQ-2055</span>).</p>
+      </div>
+      <div class="text-sm font-semibold text-wood-dark bg-white px-4 py-2 rounded-xl border border-wood/20 shadow-xs self-start md:self-auto">
+        Showing <span id="visible-count" class="text-slate-deep">0</span> items
+      </div>
+    </div>
+
+    <!-- Filter Controls Bar -->
+    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-wood/20 shadow-sm mb-8 space-y-4">
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Search, Subcategory, Sort Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-wood/15">
+        <div class="sm:col-span-5 relative">
+          <svg class="w-4 h-4 text-slate-deep/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="catalog-search"
+            type="text"
+            placeholder="Search by SKU, English name, or 中文名称..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-cream border border-wood/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:bg-white transition-all"
+          />
+        </div>
+
+        <div class="sm:col-span-4">
+          <select
+            id="subcategory-select"
+            class="w-full px-3.5 py-2.5 text-sm bg-cream border border-wood/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:bg-white transition-all font-medium text-slate-deep"
+          >
+            <option value="All">All Subcategories</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-3 flex gap-2">
+          <select
+            id="sort-select"
+            class="w-full px-3.5 py-2.5 text-sm bg-cream border border-wood/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:bg-white transition-all font-medium text-slate-deep"
+          >
+            <option value="default">Default Order</option>
+            <option value="sku-asc">Sort by SKU (A–Z)</option>
+            <option value="name-asc">Sort by Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-dashed border-wood/40 mt-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-wood-light text-wood-dark flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="font-display text-xl font-bold text-slate-deep">No products found</h3>
+      <p class="text-slate-deep/60 text-sm mt-1">Try adjusting your search or clearing category filters.</p>
+      <button id="reset-filters-btn" class="mt-4 px-5 py-2 rounded-xl bg-slate-deep text-white text-sm font-semibold hover:bg-toy-coral transition-colors">
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Howard Gardner's 8 Multiple Intelligences Section -->
+  <section id="intelligences" class="bg-white border-y border-wood/20 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-toy-teal">Educational Philosophy</span>
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-slate-deep mt-2">Howard Gardner's 8 Multiple Intelligences</h2>
+        <p class="text-slate-deep/70 mt-3 text-sm sm:text-base">Every ACOOLTOY is purposefully engineered to nurture key areas of early childhood development. Click any card to learn more.</p>
+      </div>
+
+      <div id="intelligence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality & Safety Section -->
+  <section id="safety" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    <div class="bg-slate-deep text-white rounded-[2rem] p-8 md:p-12 lg:p-14 relative overflow-hidden shadow-xl">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-toy-teal/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-toy-coral/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-toy-amber text-xs font-bold uppercase tracking-wider">
+            Safety First Commitment
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold leading-tight">
+            Crafted with Care, Tested in Our Own Lab
+          </h2>
+          <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+            Zhejiang Xinyun Wood Industry Group invests heavily in independent physical and chemical testing facilities—ensuring every toy meets strict international safety regulations from raw lumber to finished coating.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">100% Contract Fulfillment</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">Heavy Metal Tested</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">Rounded Edges</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-toy-sage/30 text-emerald-300 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base mb-1.5">Raw Material Control</h3>
+            <p class="text-xs text-white/70 leading-relaxed">Selected Northeast China birch, European beech, Thai rubberwood, and New Zealand pine paired with non-toxic, odorless eco-friendly paints.</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-toy-indigo/30 text-sky-300 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base mb-1.5">In-House Testing Lab</h3>
+            <p class="text-xs text-white/70 leading-relaxed">Dedicated physical and chemical testing instruments verify every batch for heavy metals, durability, and child safety before production.</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-toy-coral/30 text-orange-300 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base mb-1.5">Global Standards</h3>
+            <p class="text-xs text-white/70 leading-relaxed">Fully compliant with EN71 (EU), ASTM F963 (USA), FSC forestry standards, ISO 9001/14001/OHSAS18001, BSCI, ICTI, and GSV.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-wood-light/50 border-t border-wood/25 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-wood/20">
+        <!-- Brand Info -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-slate-deep text-white flex items-center justify-center font-display font-extrabold">A</div>
+            <span class="font-display font-extrabold text-xl text-slate-deep">ACOOL<span class="text-toy-coral">TOYS</span>.COM</span>
+          </div>
+          <p class="text-sm text-slate-deep/70 leading-relaxed">
+            Happy. Learning. Growing. Established North American wooden toy brand partnering with Zhejiang Xinyun Wood Industry Group Co., Ltd.
+          </p>
+        </div>
+
+        <!-- North American Office -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-wood-dark">North American Office 北美总部</h4>
+          <div class="text-sm text-slate-deep/80 space-y-1">
+            <p class="font-semibold">Vancouver, Canada 加拿大温哥华</p>
+            <p>Contact: Jason</p>
+            <p>Tel: <a href="tel:+17783192696" class="hover:text-toy-coral font-medium">(1) 778-319-2696</a></p>
+            <p>Web: <a href="http://acooltoys.com/" target="_blank" class="text-toy-indigo hover:underline">acooltoys.com</a></p>
+          </div>
+        </div>
+
+        <!-- China HQ / General Agent -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-wood-dark">China HQ & General Agent 中国总代理</h4>
+          <div class="text-sm text-slate-deep/80 space-y-1">
+            <p class="font-semibold">Yunhe County Yicheng Trading Co., Ltd.</p>
+            <p>No. 378 ZhongShan Road, YunHe County, Zhejiang Province, China (P.C. 323600)</p>
+            <p>Contact: Li Jingcheng (Sales Manager)</p>
+            <p>Email: <a href="mailto:info@zjxinyun.com" class="text-toy-coral font-semibold hover:underline">info@zjxinyun.com</a></p>
+            <p>Sales: 0086-578-5136299 / 5122893</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-deep/60">
+        <p>© 2026 ACOOLTOY / Zhejiang Xinyun Wood Industry Group Co., Ltd. All Rights Reserved.</p>
+        <p>Interactive Catalog generated from 2026 Official Product Manual</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-deep/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wood/20 animate-fade-in">
+      <div id="modal-visual" class="h-44 flex items-center justify-center relative">
+        <button id="close-modal-btn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-deep hover:bg-white flex items-center justify-center shadow-md transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <span id="modal-sku-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-deep text-white font-mono text-xs font-bold shadow-md"></span>
+        <div id="modal-icon" class="text-white/95"></div>
+      </div>
+      <div class="p-6 sm:p-7 space-y-4">
+        <div>
+          <div id="modal-cat-pill" class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider mb-2"></div>
+          <h3 id="modal-name-en" class="font-display text-2xl font-extrabold text-slate-deep leading-tight"></h3>
+          <p id="modal-name-cn" class="text-base text-slate-deep/65 mt-0.5"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-cream p-4 rounded-2xl border border-wood/15 text-sm">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">SKU / Model</div>
+            <div id="modal-sku" class="font-mono font-bold text-slate-deep mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">Dimensions</div>
+            <div id="modal-dims" class="font-semibold text-slate-deep mt-0.5"></div>
+          </div>
+          <div class="col-span-2 pt-2 border-t border-wood/15">
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">Subcategory</div>
+            <div id="modal-subcat" class="font-medium text-slate-deep mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button id="modal-add-btn" class="flex-1 py-3 px-5 rounded-xl bg-slate-deep text-white font-semibold text-sm hover:bg-toy-coral transition-colors shadow-md flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add to Inquiry List
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Cart Drawer -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-slate-deep/50 backdrop-blur-xs">
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col border-l border-wood/20 transform translate-x-full transition-transform duration-300">
+      <div class="p-5 bg-white border-b border-wood/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-slate-deep">Inquiry / Quote List</h3>
+          <p class="text-xs text-slate-deep/60">Email directly to <span class="font-semibold text-toy-coral">info@zjxinyun.com</span></p>
+        </div>
+        <button id="close-cart-btn" class="w-9 h-9 rounded-xl bg-cream hover:bg-wood-light text-slate-deep flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="p-5 bg-white border-t border-wood/20 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-deep/70">Total Unique SKUs</span>
+          <span id="cart-total-skus" class="font-bold text-slate-deep">0</span>
+        </div>
+        <button id="copy-inquiry-btn" class="w-full py-3 rounded-xl bg-toy-teal text-white font-semibold text-sm hover:bg-toy-teal/90 transition-colors shadow-md flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          Copy Formatted Inquiry List
+        </button>
+        <div class="flex gap-2">
+          <a id="mailto-inquiry-btn" href="mailto:info@zjxinyun.com?subject=ACOOLTOY%202026%20Catalog%20Inquiry" class="flex-1 py-2.5 rounded-xl bg-slate-deep text-white font-semibold text-xs text-center hover:bg-slate-deep/90 transition-colors">
+            Open Email App
+          </a>
+          <button id="clear-cart-btn" class="px-4 py-2.5 rounded-xl border border-wood/30 text-slate-deep/70 hover:text-toy-coral hover:border-toy-coral font-semibold text-xs transition-colors">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Application -->
+  <script>
+    // --- Category Metadata & Styling ---
+    const CATEGORIES = {
+      'All': {
+        label: 'All Series',
+        cn: '全部系列',
+        color: 'bg-slate-deep text-white',
+        badge: 'bg-wood-light text-wood-dark',
+        bg: 'from-wood to-wood-dark',
+        icon: '<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>'
+      },
+      'Multi-functional Series': {
+        label: 'Multi-functional',
+        cn: '多功能系列',
+        color: 'bg-toy-coral text-white',
+        badge: 'bg-orange-100 text-orange-800',
+        bg: 'from-[#E76F51] to-[#F4A261]',
+        icon: '<svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>'
+      },
+      'Puzzle Assembly Series': {
+        label: 'Puzzle Assembly',
+        cn: '益智拼搭系列',
+        color: 'bg-toy-indigo text-white',
+        badge: 'bg-sky-100 text-sky-800',
+        bg: 'from-[#457B9D] to-[#6D9DC5]',
+        icon: '<svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>'
+      },
+      'Role-Playing Series': {
+        label: 'Role-Playing',
+        cn: '角色扮演系列',
+        color: 'bg-toy-amber text-slate-deep',
+        badge: 'bg-amber-100 text-amber-800',
+        bg: 'from-[#D4A373] to-[#E9C46A]',
+        icon: '<svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>'
+      },
+      'Train Tracks': {
+        label: 'Train Tracks',
+        cn: '火车轨道系列',
+        color: 'bg-toy-sage text-white',
+        badge: 'bg-emerald-100 text-emerald-800',
+        bg: 'from-[#52796F] to-[#84A98C]',
+        icon: '<svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h8m-8 4h8m-4 4v4m-4-4h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>'
+      },
+      'Puzzle Game Series': {
+        label: 'Puzzle Games',
+        cn: '益智游戏系列',
+        color: 'bg-toy-berry text-white',
+        badge: 'bg-purple-100 text-purple-800',
+        bg: 'from-[#7B2CBF] to-[#9D4EDD]',
+        icon: '<svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>'
+      },
+      'Outdoor Games': {
+        label: 'Outdoor Games',
+        cn: '户外游戏系列',
+        color: 'bg-toy-teal text-white',
+        badge: 'bg-teal-100 text-teal-800',
+        bg: 'from-[#2A9D8F] to-[#48CAE4]',
+        icon: '<svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>'
+      }
+    };
+
+    // --- Comprehensive 2026 Product Dataset ---
+    const PRODUCTS = [
+      // 1. Multi-functional Series - Bead Maze Series
+      { sku: 'AC7650', nameEn: 'Monkey bead maze', nameCn: '猴子绕珠', dims: '9*9*11 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+      { sku: 'AC7651', nameEn: 'Lion bead maze', nameCn: '狮子绕珠', dims: '9*9*11 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+      { sku: 'AC6681', nameEn: 'Giraffe bead maze', nameCn: '长颈鹿绕珠', dims: '15*10*25 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+      { sku: 'AC6678', nameEn: 'Shape Sorter Bead Maze', nameCn: '形状配对绕珠', dims: '17.5*20.5*21.5 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+      { sku: 'AC7382', nameEn: 'Fruit bead maze', nameCn: '水果绕珠', dims: '23*15*23 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+      { sku: 'AC7622', nameEn: 'Activity Triangle', nameCn: '多功能三角绕珠', dims: '20*19*38 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+      { sku: 'AC7656', nameEn: 'Activity Triangle - Clown', nameCn: '多功能三角绕珠', dims: '19*19*37 CM', cat: 'Multi-functional Series', subcat: 'Bead Maze Series (绕珠系列)' },
+
+      // Treasure Chest Series
+      { sku: 'AC7648', nameEn: 'Activity Cube With Music Box', nameCn: '音乐百宝箱', dims: '22.5*22.5*40 CM', cat: 'Multi-functional Series', subcat: 'Treasure Chest Series (百宝箱系列)' },
+      { sku: 'AC7603', nameEn: 'Activity Cube', nameCn: '木制百宝箱玩具', dims: '26.7*26.7*44.3 CM', cat: 'Multi-functional Series', subcat: 'Treasure Chest Series (百宝箱系列)' },
+
+      // Towing Trolley Series
+      { sku: 'AC7328', nameEn: 'Alphabet train', nameCn: '字母小火车', dims: '6*7*2.8 CM (per car)', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC7329', nameEn: 'Number train', nameCn: '数字小火车', dims: '6*7*2.8 CM (per car)', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC7321', nameEn: 'Turtle pullalong shape sorter', nameCn: '拖拉乌龟形状配对', dims: '23.5*12*16.3 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC6661', nameEn: 'Wooden duck pull toy', nameCn: '木制拖拉鸭子', dims: '32*6.5*11.6 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC7621', nameEn: 'Blocks train', nameCn: '三节积木火车', dims: '35.5*8*10.5 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC7627', nameEn: 'My rolling bead maze', nameCn: '拖拉铁线绕珠', dims: '21.8*22*2.8 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC6625', nameEn: 'Pull along bus bead maze', nameCn: '铁线拖拉车', dims: '18*29.5*24 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC6665', nameEn: 'Marine theme pull along car with bead maze', nameCn: '海洋拖拉车', dims: '25*16*22 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+      { sku: 'AC7643', nameEn: 'Funny multifunctional pull bus', nameCn: '动物敲琴车', dims: '25*14*15.5 CM', cat: 'Multi-functional Series', subcat: 'Towing Trolley Series (拖拉小车系列)' },
+
+      // Beaded & Intelligence House
+      { sku: 'AC7344', nameEn: 'Caterpillar lacing game', nameCn: '毛毛虫串珠', dims: '38.5*8.2*1.8 CM', cat: 'Multi-functional Series', subcat: 'Beaded & Intelligence House (串珠与智力屋)' },
+      { sku: 'AC6634', nameEn: 'Digital lacing blocks', nameCn: '数字串珠', dims: '21.5*15.3*2 CM', cat: 'Multi-functional Series', subcat: 'Beaded & Intelligence House (串珠与智力屋)' },
+      { sku: 'AC6657', nameEn: '12pcs lacing puzzle', nameCn: '12粒认知串珠拼板', dims: '21.2*21.2*2 CM', cat: 'Multi-functional Series', subcat: 'Beaded & Intelligence House (串珠与智力屋)' },
+      { sku: 'AC6677', nameEn: 'Fruits Lacing Beads', nameCn: '水果串珠', dims: '29.2*20.7*4.5 CM', cat: 'Multi-functional Series', subcat: 'Beaded & Intelligence House (串珠与智力屋)' },
+      { sku: 'AC6622', nameEn: 'Multi-functional intellectual house', nameCn: '多功能智力屋', dims: '26*17.5*17 CM', cat: 'Multi-functional Series', subcat: 'Beaded & Intelligence House (串珠与智力屋)' },
+
+      // Balance, Rocking Tower & Horse
+      { sku: 'AC6660', nameEn: 'Wooden balance stacker', nameCn: '木制平衡摇塔', dims: '22.2*6.3*17.3 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+      { sku: 'AC6686', nameEn: 'Pink balance', nameCn: '粉红平衡', dims: '20.3*4.5*10 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+      { sku: 'AC7617', nameEn: 'Stacker', nameCn: '摇塔', dims: '10*10*18 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+      { sku: 'AC7315', nameEn: 'Balancing game', nameCn: '平衡游戏', dims: '20*14*2 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+      { sku: 'AC7699', nameEn: 'Animal balance', nameCn: '动物平衡', dims: '20*3*22 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+      { sku: 'AC6615', nameEn: 'Crocodile building blocks', nameCn: '鳄鱼叠叠高', dims: '12.7*6.5*1.5 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+      { sku: 'AC7383', nameEn: 'Rocker', nameCn: '摇马', dims: '66*31*47 CM', cat: 'Multi-functional Series', subcat: 'Balance, Rocking Tower & Horse' },
+
+      // Fishing, Ball-Rolling & Activity Table
+      { sku: 'AC6680', nameEn: 'Fishing game C', nameCn: '钓鱼穿绳', dims: '28*19.5*4 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+      { sku: 'AC7632', nameEn: 'Fishing game A', nameCn: '钓鱼游戏', dims: '29*20.5*3.8 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+      { sku: 'AC7685', nameEn: 'Fishing game', nameCn: '钓鱼游戏', dims: '29*23.5*3.5 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+      { sku: 'AC7326', nameEn: 'Funny animal maze', nameCn: '趣味走珠游戏', dims: '22*22*8 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+      { sku: 'AC7614', nameEn: 'Activity table', nameCn: '多功能游戏桌', dims: '43*41*46 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+      { sku: 'AC7216', nameEn: 'Farm Magnetic box', nameCn: '农场磁性盒', dims: '30*23*3.5 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+      { sku: 'AC7218', nameEn: 'Dinosaur Magnetic box', nameCn: '恐龙磁性盒', dims: '30*23*3.5 CM', cat: 'Multi-functional Series', subcat: 'Fishing, Maze & Activity Table' },
+
+      // Triangle Box & Abacus
+      { sku: 'AC7325', nameEn: 'Multi-functional triangle game box', nameCn: '三角游戏盒', dims: '24.5*23.4*20.6 CM', cat: 'Multi-functional Series', subcat: 'Triangle Box & Abacus' },
+      { sku: 'AC6617', nameEn: 'Abacus giraffe', nameCn: '长颈鹿珠算架', dims: '26*21*9 CM', cat: 'Multi-functional Series', subcat: 'Triangle Box & Abacus' },
+
+      // Walker & Cart Series
+      { sku: 'DS2601', nameEn: 'Medical cart', nameCn: '医疗推车', dims: '56.5*35.5*85.5 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2602', nameEn: 'Dreamy ice cream truck', nameCn: '梦幻冰淇淋车', dims: '40.5*22*50.5 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2603', nameEn: 'Ice cream cart - pink version', nameCn: '冰淇淋售卖车-粉色款', dims: '76*31*86.5 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2604', nameEn: 'Ice cream cart - blue version', nameCn: '冰淇淋售卖车-蓝色款', dims: '76*31*86.5 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2605', nameEn: 'Convenience car', nameCn: '便利车', dims: '74*30*102 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2606', nameEn: 'Little rabbit walker', nameCn: '小兔学步车', dims: '27*45.5*50.5 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2607', nameEn: 'Cleaning truck', nameCn: '清洁车', dims: '35*29*52 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2608', nameEn: 'Medical vehicle', nameCn: '医疗车', dims: '30*45*56 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2609', nameEn: 'Shopping cart', nameCn: '购物车', dims: '28.5*41.5*51 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2610', nameEn: 'COCO shopping cart', nameCn: 'COCO购物推车', dims: '42*30*53 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2611', nameEn: 'Baby stroller', nameCn: '儿童手推车', dims: '52*27*47 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2612', nameEn: "Children's walking cart", nameCn: '儿童学步推车', dims: '47*43.5*3.5 CM (color box)', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2613', nameEn: 'Cardil multifunctional walker', nameCn: '卡迪尔多功能学步车', dims: '51*29*11.5 CM (color box)', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2614', nameEn: 'Little Bear Shopping Cart', nameCn: '小熊购物车', dims: '47*8.5*29 CM (color box)', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2615', nameEn: 'Pink shopping cart', nameCn: '粉色购物车', dims: '41*28.5*11 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2616', nameEn: 'Gray shopping cart', nameCn: '灰色购物车', dims: '41*28.5*11 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2617', nameEn: 'Duckling walker', nameCn: '小鸭学步车', dims: '42*30*16.5 CM', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2618', nameEn: 'Angel walker', nameCn: '天使学步车', dims: '50.5*29*10 CM (color box)', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+      { sku: 'DS2619', nameEn: 'Baby stroller', nameCn: '儿童手推车', dims: '35*35*8 CM (color box)', cat: 'Multi-functional Series', subcat: 'Walker & Cart Series (学步车/推车)' },
+
+      // Percussion & Xylophone
+      { sku: 'AC7322', nameEn: 'Ball rolling xylophone car', nameCn: '滚球敲琴台', dims: '22*13*15 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+      { sku: 'AC7637', nameEn: 'Pounding bench', nameCn: '打击台', dims: '26*13*11.5 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+      { sku: 'AC6606', nameEn: '8 keys animal xylophone - monkey', nameCn: '猴子敲琴', dims: '33.3*13*3 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+      { sku: 'AC6607', nameEn: '8 keys animal xylophone - giraffe', nameCn: '长颈鹿敲琴', dims: '33.3*13*3 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+      { sku: 'AC6608', nameEn: '8 keys animal xylophone - lion', nameCn: '狮子敲琴', dims: '33.3*13*3 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+      { sku: 'AC6609', nameEn: '8 keys animal xylophone - tiger', nameCn: '老虎敲琴', dims: '33.3*13*3 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+      { sku: 'AC6610', nameEn: '8 keys animal xylophone - bear', nameCn: '小熊敲琴', dims: '33.3*13*3 CM', cat: 'Multi-functional Series', subcat: 'Percussion & Xylophone (敲击台/敲琴)' },
+
+      // 2. Puzzle Assembly Series - Puzzle & Panel Series
+      { sku: 'AC6700', nameEn: 'Lovely puppy puzzle', nameCn: '小狗拼图', dims: '13.9*13.9*1.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6701', nameEn: 'Plane puzzle', nameCn: '飞机拼图', dims: '13.9*13.9*1.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6702', nameEn: 'Train puzzle', nameCn: '火车拼图', dims: '13.9*13.9*1.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6703', nameEn: 'Dragonfly puzzle', nameCn: '蜻蜓拼图', dims: '13.9*13.9*1.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6704', nameEn: 'Duck puzzle', nameCn: '鸭子拼图', dims: '13.9*13.9*1.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6705', nameEn: 'Fish puzzle', nameCn: '小鱼拼图', dims: '13.9*13.9*1.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6706', nameEn: 'Wooden tree puzzle board', nameCn: '大树嵌板', dims: '21.8*21.8*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6707', nameEn: 'Wooden fish puzzle board', nameCn: '鱼嵌板', dims: '21.8*21.8*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC6708', nameEn: 'Wooden circle puzzle board', nameCn: '圆形嵌板', dims: '18*18*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7691', nameEn: 'Dinosaur puzzle', nameCn: '恐龙拼图', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7694', nameEn: 'Animal puzzle B', nameCn: '动物拼图', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7224', nameEn: 'Zoo puzzle B', nameCn: '动物园拼图', dims: '22*22*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7226', nameEn: 'Farm puzzle B', nameCn: '农场拼图', dims: '22*22*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7219', nameEn: 'Circus puzzle A', nameCn: '马戏团拼图A', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7220', nameEn: 'Circus puzzle B', nameCn: '马戏团拼图B', dims: '22*22*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7221', nameEn: 'Circus puzzle C', nameCn: '马戏团拼图C', dims: '22*22*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7222', nameEn: 'Circus puzzle D', nameCn: '马戏团拼图D', dims: '22*22*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7689', nameEn: 'Digital early education puzzle', nameCn: '1-10数字拼图', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC1314', nameEn: 'Four-in-one puzzle', nameCn: '四合一拼图', dims: '18*18 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC1315', nameEn: '6 digital jigsaw puzzles', nameCn: '6款数字拼图', dims: '22*18 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7669', nameEn: 'Insect puzzle', nameCn: '昆虫世界拼图', dims: '30*22.5*1.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7671', nameEn: 'Traffic tools puzzle', nameCn: '交通工具拼图', dims: '30*22.5*1.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7655', nameEn: 'Animal puzzle A', nameCn: '森林动物拼图', dims: '30*22.5*1.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7653', nameEn: 'Animal farm puzzle', nameCn: '动物农场拼图', dims: '30*22.5*1.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7654', nameEn: 'Marine animal puzzle', nameCn: '海洋动物拼图', dims: '30*22.5*1.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7028', nameEn: 'Capital letter puzzle', nameCn: '字母认知拼板', dims: '30*30 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7029', nameEn: 'Digital puzzle', nameCn: '数字拼板', dims: '30*30 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7030', nameEn: 'Capital letter puzzle', nameCn: '字母认知拼板', dims: '30*22.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7031', nameEn: 'Digital puzzle', nameCn: '数字拼板', dims: '30*22.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7033', nameEn: 'Shape puzzle', nameCn: '形状认知板', dims: '30*22.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7034', nameEn: 'Shape puzzle', nameCn: '形状认知板', dims: '20*20 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7035', nameEn: 'Numerical Shape Puzzle', nameCn: '数字形状手抓板', dims: '30*22.5*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7036', nameEn: 'Digital puzzle', nameCn: '数字手抓板', dims: '30*22.5*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7037', nameEn: 'Alphabet Puzzle', nameCn: '字母认知手抓板', dims: '30*22.5*1 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7020', nameEn: 'Digital cognitive puzzle board (1-20)', nameCn: '数字1-20认知拼板', dims: '29.5*22*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7021', nameEn: 'Capital letter puzzle', nameCn: '大写字母认知拼板', dims: '29.5*22*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7022', nameEn: 'Lowercase letter puzzle', nameCn: '小写字母认知拼板', dims: '29.5*22*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7023', nameEn: 'Shape puzzle', nameCn: '形状认知板', dims: '29.5*22*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7024', nameEn: 'Digital puzzle', nameCn: '数字拼板', dims: '29.5*22*2 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7677', nameEn: 'Alphabet puzzle A', nameCn: '字母拼图A', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7678', nameEn: 'Alphabet puzzle B', nameCn: '字母拼图B', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+      { sku: 'AC7679', nameEn: 'Digital early education puzzle', nameCn: '数字拼图', dims: '29*16*0.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Puzzle & Panel Series (拼图与嵌板)' },
+
+      // Shape Matching, Pillar & 3D Puzzles
+      { sku: 'AC7681', nameEn: 'Column building blocks set', nameCn: '蒙氏1234形状板', dims: '12.5*12.5*5.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7688', nameEn: 'Russia blocks', nameCn: '俄罗斯拼板', dims: '12.5*12.5*5.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7317', nameEn: 'Shape sorter puzzle', nameCn: '形状拼板', dims: '17*17*6.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7647', nameEn: 'Hexagon shape sorter', nameCn: '六面智力盒', dims: '17*15.5*14 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7318', nameEn: 'Five column shape match toy', nameCn: '五柱形状配对', dims: '29*6.5*7.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7665', nameEn: 'Animal counting stacker', nameCn: '动物形状数数塔', dims: '26.5*23*7.8 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7667', nameEn: 'Counting stacker', nameCn: '形状数数堆塔', dims: '25*14.5*7.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7663', nameEn: 'Blocks clock', nameCn: '积木时钟', dims: '21.8*21.8*5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7320', nameEn: 'Number matching board', nameCn: '数字对数板', dims: '40*10.2*11 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7619', nameEn: 'Column puzzle building blocks set', nameCn: '1234形状认知拼板', dims: '16*16*5.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7319', nameEn: 'Rainbow stack tower jenga', nameCn: '彩虹堆塔叠叠乐', dims: '25*8.3*18.8 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC6759', nameEn: 'Irregular sleeve column', nameCn: '异形套柱', dims: '22.5*8*13.2 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7612', nameEn: 'Column building blocks set', nameCn: '形状扭扭乐', dims: '32*8*10.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC6668', nameEn: 'Socket cylindrical teaching appliance', nameCn: '几何木片拼图', dims: '21*14.5*5.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7316', nameEn: 'Rainbow stacker', nameCn: '彩虹渐变盒', dims: '20.2*20.2*2.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7666', nameEn: 'Shape sorter board', nameCn: '形状认知板', dims: '20.1*16*7 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7310', nameEn: '3D stacker puzzle - Zoo', nameCn: '3D主题拼板游戏-动物园系列', dims: '30*30*9.6 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7312', nameEn: '3D stacker puzzle - Dino', nameCn: '3D主题拼板游戏-恐龙系列', dims: '30*30*11 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC6670', nameEn: '9 pcs wooden animal cube puzzle', nameCn: '9粒动物六画面', dims: '10.5*10.5*3.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7327', nameEn: 'Multi-scene gear puzzle', nameCn: '齿轮拼图', dims: '22*19.5*2.5 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7388', nameEn: 'Animals head maze', nameCn: '四色游戏', dims: '21.4*13.5*17 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC6662', nameEn: 'Building cow shape sorter', nameCn: '奶牛拼装智力盒', dims: '20.8*14.7*14.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7390', nameEn: 'Magic cube', nameCn: '魔方积木', dims: '6*6*6 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC6616', nameEn: 'Animal building blocks', nameCn: '俄罗斯动物拼图', dims: '19.7*19.7*1.8 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC7302', nameEn: 'Magnetic maze', nameCn: '运笔迷宫', dims: '30*30*0.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+      { sku: 'AC6628', nameEn: 'Fraction puzzle B', nameCn: '形状等分板(3种)', dims: '21.8*22*2.8 CM', cat: 'Puzzle Assembly Series', subcat: 'Shape Matching & 3D Puzzles' },
+
+      // Building Block Series
+      { sku: 'AC8129', nameEn: '16pcs colorful blocks', nameCn: '炫彩积木', dims: '2.5*2.5*2.5 CM (per block)', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+      { sku: 'AC7633', nameEn: 'Color tumble tower', nameCn: '叠叠高', dims: '7.5*7.5*27 CM', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+      { sku: 'AC7623', nameEn: '120 pcs building blocks', nameCn: '120片建筑棒', dims: '24*25*5 CM', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+      { sku: 'AC7658', nameEn: '100pcs Early education blocks', nameCn: '100片早教积木', dims: '18*24 CM', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+      { sku: 'AC7661', nameEn: '80pcs building blocks', nameCn: '80片彩色积木', dims: '18*24 CM', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+      { sku: 'AC7657', nameEn: '60pcs Early education blocks', nameCn: '60片早教积木', dims: '17*18 CM', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+      { sku: 'AC7673', nameEn: '100pcs early education blocks', nameCn: '100粒数字字母积木', dims: '17*17*18 CM', cat: 'Puzzle Assembly Series', subcat: 'Building Block Series (积木系列)' },
+
+      // Construction Vehicle Series
+      { sku: 'AC6647', nameEn: 'Construction vehicles - Bulldozer', nameCn: '工程车-挖土机', dims: '14*6*7 CM', cat: 'Puzzle Assembly Series', subcat: 'Construction Vehicle Series (工程车)' },
+      { sku: 'AC6646', nameEn: 'Construction vehicles - Steamroller', nameCn: '工程车-压路车', dims: '13.3*6*7 CM', cat: 'Puzzle Assembly Series', subcat: 'Construction Vehicle Series (工程车)' },
+      { sku: 'AC6644', nameEn: 'Construction vehicles - Crane Truck', nameCn: '工程车-吊车', dims: '10.5*6.3*9 CM', cat: 'Puzzle Assembly Series', subcat: 'Construction Vehicle Series (工程车)' },
+      { sku: 'AC6645', nameEn: 'Construction vehicles - Mixer Truck', nameCn: '工程车-水泥车', dims: '10.5*6.3*7 CM', cat: 'Puzzle Assembly Series', subcat: 'Construction Vehicle Series (工程车)' },
+
+      // Tool Series
+      { sku: 'AC6636', nameEn: 'Wooden Tool Car', nameCn: '工具盒', dims: '21.5*10.8*13.2 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+      { sku: 'AC7645', nameEn: 'Construction building toolbox', nameCn: '百变工具箱', dims: '22*16.5*13 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+      { sku: 'AC6651', nameEn: 'Tool Belt', nameCn: '工具腰带', dims: '63.5*19 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+      { sku: 'AC6676', nameEn: 'Toolbox', nameCn: '工具盒', dims: '22.8*11.5*17.7 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+      { sku: 'AC7381', nameEn: 'Wooden toolbox', nameCn: '工具箱', dims: '22*30*8 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+      { sku: 'AC6675', nameEn: 'Tabletop-Workbench', nameCn: '工具箱', dims: '32.3*31*24 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+      { sku: 'AC6674', nameEn: 'Deluxe Workbench', nameCn: '工具台', dims: '52*34.2*81 CM', cat: 'Puzzle Assembly Series', subcat: 'Tool Series (工具系列)' },
+
+      // 3. Role-Playing Series - Kitchen Series
+      { sku: 'DS2620', nameEn: 'Taoyin Simulation Kitchen (w/ Fridge)', nameCn: '桃茵仿真厨房【带冰箱】', dims: '101*29.5*101.5 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2621', nameEn: 'Simplified simulation kitchen', nameCn: '素简仿真厨房', dims: '68*26*76 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2622', nameEn: 'High fidelity simulation kitchen', nameCn: '素简仿真厨房加高款', dims: '68*26*86 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2623', nameEn: 'Dessert simulation kitchen', nameCn: '甜品仿真厨房', dims: '61.5*25*74 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2624', nameEn: 'Deep Blue Simulated Kitchen', nameCn: '深蓝仿真厨房', dims: '120*29.5*98 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2625', nameEn: 'Danish simulation kitchen', nameCn: '丹麦仿真厨房', dims: '60*28*85 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2626', nameEn: 'Nordic simulation kitchen', nameCn: '北欧仿真厨房', dims: '59.9*26.5*79 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'DS2627', nameEn: 'Childhood Fun Simulation Kitchen', nameCn: '童趣仿真厨房', dims: '69*26*76.6 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'AC8287', nameEn: 'European-style sound and light kitchen', nameCn: '欧式声光厨房', dims: '60*28*85 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+      { sku: 'AC7701', nameEn: 'Folding kitchen', nameCn: '折叠厨房', dims: '29.5*30*30 CM', cat: 'Role-Playing Series', subcat: 'Kitchen Series (厨房系列)' },
+
+      // Ice Cream Truck & Toy Stand
+      { sku: 'AC8287B', nameEn: 'Truck ice cream', nameCn: '卡车冰淇淋', dims: '100*62*95 CM', cat: 'Role-Playing Series', subcat: 'Ice Cream Truck & Toy Stand' },
+      { sku: 'AC8286A', nameEn: 'Small ice cream truck', nameCn: '小款冰淇淋车', dims: '74.7*32*12 CM', cat: 'Role-Playing Series', subcat: 'Ice Cream Truck & Toy Stand' },
+      { sku: 'AC7730A', nameEn: 'Small-sized sales stall', nameCn: '小款售货摊', dims: '69.5*33.5*102.5 CM', cat: 'Role-Playing Series', subcat: 'Ice Cream Truck & Toy Stand' },
+      { sku: 'AC7731A', nameEn: 'Green style sales booth', nameCn: '绿色款售货摊', dims: '81.5*30.7*85 CM', cat: 'Role-Playing Series', subcat: 'Ice Cream Truck & Toy Stand' },
+      { sku: 'AC7732A', nameEn: 'Red-colored goods at the stall', nameCn: '红色款售货摊', dims: '60*90*89 CM', cat: 'Role-Playing Series', subcat: 'Ice Cream Truck & Toy Stand' },
+
+      // Dollhouse Series
+      { sku: 'AC7724', nameEn: 'Deluxe doll house', nameCn: '娃娃房', dims: '29.3*39.3*47.8 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+      { sku: 'AC7703', nameEn: 'Wooden doll house', nameCn: '娃娃房', dims: '40.3*26*38.8 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+      { sku: 'AC7704', nameEn: 'Solar doll house', nameCn: '娃娃房', dims: '47.5*31.5*47 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+      { sku: 'AC7705', nameEn: 'Doll house', nameCn: '娃娃房', dims: '65.5*38.5*43.5 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+      { sku: 'AC7352', nameEn: 'Wooden bedroom doll house toy', nameCn: '卧室套装', dims: '29.7*24.4*19 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+      { sku: 'AC7353', nameEn: 'Wooden kitchen doll house toy', nameCn: '厨房套装', dims: '29.7*24.4*19 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+      { sku: 'AC7384', nameEn: 'Deluxe Model Villa House toy', nameCn: '别墅房', dims: '101*29.5*122 CM', cat: 'Role-Playing Series', subcat: 'Dollhouse Series (娃娃屋系列)' },
+
+      // Slice and See & Appliances
+      { sku: 'AC7330', nameEn: 'Flat fruit cutting game A', nameCn: '水果切切看', dims: '17.3*17.3*2.8 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7331', nameEn: 'Flat vegetable cutting game A', nameCn: '蔬菜切切看', dims: '17.3*17.3*2.8 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7333', nameEn: 'Flat fruit cutting game B', nameCn: '水果切切看', dims: '17.3*17.3*2.8 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7334', nameEn: 'Flat dessert cutting game', nameCn: '糕点切切看', dims: '17.3*17.3*2.8 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7335', nameEn: 'Flat meat dish cutting game', nameCn: '荤菜切切看', dims: '17.3*17.3*2.8 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7336', nameEn: 'Flat vegetable cutting game B', nameCn: '蔬菜切切看', dims: '17.3*17.3*2.8 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7346', nameEn: 'Wooden toaster', nameCn: '面包机', dims: '16.2*8.3*10 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7347', nameEn: 'Wooden mixer', nameCn: '搅拌机', dims: '18*10.9*19 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7348', nameEn: 'Wooden coffeemaker', nameCn: '咖啡机', dims: '16.5*10.3*15.9 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC7349', nameEn: 'Barbecue', nameCn: '烧烤架', dims: '30.6*17*15 CM', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6772', nameEn: 'Wooden box pastry group', nameCn: '木盒糕点组', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6773', nameEn: 'Wooden box vegetable combination', nameCn: '木盒蔬菜组', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6774', nameEn: 'Wooden box beverage combination', nameCn: '木盒饮品组', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6775', nameEn: 'Wooden box breakfast set', nameCn: '木盒早餐组', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6776', nameEn: 'Breakfast Cutting Game', nameCn: '早餐切切乐', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6777', nameEn: 'Vegetable cutting game A', nameCn: '蔬菜切切乐A', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6778', nameEn: 'Vegetable cutting game B', nameCn: '蔬菜切切乐B', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6779', nameEn: 'Fruit cutting game A', nameCn: '水果切切乐A', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+      { sku: 'AC6780', nameEn: 'Fruit cutting game B', nameCn: '水果切切乐B', dims: 'Standard Box', cat: 'Role-Playing Series', subcat: 'Slice and See & Appliances' },
+
+      // Outdoor Kitchen
+      { sku: 'AC8281', nameEn: 'Outdoor kitchen', nameCn: '户外厨房', dims: '76.2*39.1*91.4 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8282', nameEn: 'Orange Outdoor Kitchen', nameCn: '橙色户外厨房', dims: '104.5*40*96.5 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8283', nameEn: 'Outdoor kitchen', nameCn: '户外厨房', dims: '89*38*99 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8284', nameEn: 'Green ceiling kitchen', nameCn: '绿色顶棚厨房', dims: '101.5*41.5*127 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8285', nameEn: 'Horticultural Workbench', nameCn: '园艺工作台', dims: '100*36.5*88 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8262', nameEn: 'Sunny outdoor kitchen', nameCn: '户外厨房', dims: '64*32*116 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8290', nameEn: 'Mud Kitchen Classic 1', nameCn: '泥厨房 经典款1', dims: '122*40*93.5 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8289', nameEn: 'Mud Kitchen Classic 2', nameCn: '泥厨房 经典款2', dims: '76.2*32.4*91.4 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8291', nameEn: 'Mud Kitchen Classic 3', nameCn: '泥厨房 经典款3', dims: '88*32.6*90 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8288', nameEn: 'Mud Kitchen Classic 4', nameCn: '泥厨房 经典款4', dims: '76.2*32.4*91.4 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8293', nameEn: 'Mud Kitchen Classic 5', nameCn: '泥厨房 经典款5', dims: '106*37*99.5 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+      { sku: 'AC8292', nameEn: 'Mud Kitchen Classic 6', nameCn: '泥厨房 经典款6', dims: '80*33.9*100 CM', cat: 'Role-Playing Series', subcat: 'Outdoor Kitchen (户外厨房)' },
+
+      // 4. Train Tracks - Train Tracks
+      { sku: 'AC7434', nameEn: 'Train Engine', nameCn: '电动火车头', dims: '11.5*3.1*5 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7504', nameEn: "8' layout", nameCn: '8字轨道', dims: '83*46*15 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7532', nameEn: 'Bead maze train set', nameCn: '绕珠轨道', dims: '53*24.5*18.5 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7518', nameEn: 'Build it, Blocks train set with colorful tracks', nameCn: '数字水果彩色轨道', dims: '46*46*26.5 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7508', nameEn: '70pcs train set', nameCn: '70件城镇轨道', dims: '83*53*15 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7505', nameEn: 'City train set', nameCn: '城市轨道', dims: '67*63*17 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-2055', nameEn: '40pcs wooden train set', nameCn: '40件轨道', dims: '38.5*37.5*6.5 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-2052', nameEn: '78pcs wooden train set', nameCn: '78件轨道', dims: '37*22*5.5 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'XQ-2102', nameEn: 'Castle track', nameCn: '城堡轨道', dims: '43*8.5*35.5 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'JBR-1619', nameEn: '88pcs wooden train set', nameCn: '88件轨道', dims: '50*32*11 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-2053', nameEn: '92pcs wooden train set', nameCn: '92件轨道', dims: '43.4*33.5*6 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'JBR-1618', nameEn: '108 Korean railway tracks', nameCn: '108件韩国轨道', dims: '50.5*41*9 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-2054', nameEn: '120pcs wooden train set', nameCn: '120件轨道', dims: '47*44*8.3 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-2122', nameEn: 'Circus track', nameCn: '马戏团轨道', dims: '30*20*5 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-2067', nameEn: 'Jungle track', nameCn: '丛林轨道', dims: '50.5*35*11.5 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'TQ-1705', nameEn: '140pcs wooden train set', nameCn: '140件轨道', dims: '44*12.2*36.5 CM (color box)', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7506', nameEn: 'My busy town (80 pieces)', nameCn: '80件城镇轨道', dims: '87*55*15 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7521', nameEn: '80+pieces train set', nameCn: '80件豪华火车轨道', dims: '86*57*21 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7526', nameEn: '55PCS Mine Track', nameCn: '55PCS矿山轨道', dims: '51*91*39 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7520', nameEn: 'Road and rail set', nameCn: '公路火车轨道', dims: '110*98*17 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7507', nameEn: '100pcs wooden train set', nameCn: '100件轨道', dims: '92*89*17 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7501', nameEn: '80pcs construction train set', nameCn: '80件工地建筑轨道', dims: '92*50*30 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7555', nameEn: '100+pcs train set', nameCn: '101件城市轨道', dims: '75*110*18 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7502', nameEn: '130pcs city train set', nameCn: '130件轨道', dims: '118*75*17 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7556', nameEn: '130pcs train set (New)', nameCn: '新130件火车轨道', dims: '75*120*18 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+      { sku: 'AC7558', nameEn: '90pcs train set (Dino)', nameCn: '90件恐龙轨道', dims: '95*70*20 CM', cat: 'Train Tracks', subcat: 'Train Tracks (轨道系列)' },
+
+      // Track Tables & Chair Sets
+      { sku: 'AC7560', nameEn: '84 track tables', nameCn: '84件轨道桌', dims: '96.5*62.2*39.4 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC7564', nameEn: 'Building block track table', nameCn: '积木轨道桌', dims: '81*53.6*39.5 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC7561', nameEn: '62 track tables', nameCn: '62件轨道桌', dims: '127*62.1*39.4 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC7563', nameEn: '100 pieces of track tables', nameCn: '100件轨道桌', dims: '78.7*63.5*33 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC7562', nameEn: '120 pieces of track tables', nameCn: '120件轨道桌', dims: '120*85*41 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC8346', nameEn: 'Grey and white tables and chairs', nameCn: '灰白桌椅', dims: '59.7*59.7*49.5 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC8347', nameEn: 'White square-legged table and chair', nameCn: '白色方腿桌椅', dims: '65*65*53.3 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC8348', nameEn: 'Black table', nameCn: '黑色桌', dims: '81*55.3*50.2 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+      { sku: 'AC8349', nameEn: 'Sliding Table', nameCn: '滑动桌', dims: '90.5*49.7*39.3 CM', cat: 'Train Tracks', subcat: 'Track Tables & Chair Sets' },
+
+      // 5. Puzzle Game Series - Blackboard Series
+      { sku: 'AC7919', nameEn: 'Grill', nameCn: '烧烤架', dims: '59*33.5*82 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+      { sku: 'AC7813', nameEn: 'Desktop blackboard', nameCn: '桌面黑板', dims: '48.5*32*38.5 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+      { sku: 'AC7811A', nameEn: 'Vertical Blackboard (w/ Storage)', nameCn: '立式黑板带储物盒', dims: '55.5*53.5*137 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+      { sku: 'AC7810', nameEn: 'Vertical blackboard', nameCn: '立式黑板', dims: '55.5*53.5*137 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+      { sku: 'AC7803', nameEn: 'Deluxe easel', nameCn: '大型黑板', dims: '77.1*58.8*146 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+      { sku: 'AC7814', nameEn: 'Blackboard', nameCn: '黑板', dims: '55*48*108 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+      { sku: 'AC7812', nameEn: 'Flip board blackboard', nameCn: '翻板黑板', dims: '49.5*45*97 CM', cat: 'Puzzle Game Series', subcat: 'Blackboard Series (黑板系列)' },
+
+      // Classic Games
+      { sku: 'AC7341', nameEn: 'Memory game', nameCn: '记忆游戏', dims: '10*5*0.5 CM (per piece)', cat: 'Puzzle Game Series', subcat: 'Classic Games (记忆/芬兰柱/象棋)' },
+      { sku: 'AC8327', nameEn: 'Small-size Bump column', nameCn: '芬兰柱', dims: '13.7*11.5*9.5 CM (box)', cat: 'Puzzle Game Series', subcat: 'Classic Games (记忆/芬兰柱/象棋)' },
+      { sku: 'AC6740', nameEn: 'Wooden Chess', nameCn: '国际象棋', dims: '39*39*2.5 CM (folded)', cat: 'Puzzle Game Series', subcat: 'Classic Games (记忆/芬兰柱/象棋)' },
+
+      // 6. Outdoor Games - Sandbox Series
+      { sku: 'AC7727', nameEn: 'Sandbox', nameCn: '四边沙池', dims: '126*121*118 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' },
+      { sku: 'AC8332', nameEn: 'Game board sandbox', nameCn: '游戏板沙池', dims: '160*121*118 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' },
+      { sku: 'AC8336', nameEn: 'Seat sand pool', nameCn: '座椅沙池', dims: '191.2*122.8*118 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' },
+      { sku: 'AC8333', nameEn: 'Flipped seat sandbox', nameCn: '翻盖座椅沙池', dims: '136*116*41 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' },
+      { sku: 'AC8334', nameEn: 'Seat sand pool', nameCn: '座椅沙池', dims: '195*118.5*20 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' },
+      { sku: 'AC7019', nameEn: '2.4m octagon sandbox', nameCn: '2.4米八边沙池', dims: '240*240*17.5 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' },
+      { sku: 'AC8268', nameEn: 'Custom sandbox', nameCn: '定制沙池', dims: '200*240*17 CM', cat: 'Outdoor Games', subcat: 'Sandbox Series (沙池系列)' }
+    ];
+
+    // --- Howard Gardner's 8 Multiple Intelligences ---
+    const INTELLIGENCES = [
+      { title: 'Verbal-linguistic', cn: '语言智能', color: 'border-toy-coral bg-orange-50/60', desc: 'Refers to the ability of listening, speaking, reading, and talking. Encouraged through role-play kitchens, dollhouses, and alphabet puzzles.' },
+      { title: 'Musical-rhythmic', cn: '音乐感知', color: 'border-toy-amber bg-amber-50/60', desc: 'Sensitivity to rhythm, tone, sound, and melody. Developed through our animal xylophones, pounding benches, and music box activity cubes.' },
+      { title: 'Logical-mathematical', cn: '逻辑数理', color: 'border-toy-indigo bg-sky-50/60', desc: 'Calculation, logical inference, and whole-part relationships. Nurtured by abacus frames, counting stackers, fraction boards, and chess.' },
+      { title: 'Visual-spatial', cn: '空间思维', color: 'border-toy-teal bg-teal-50/60', desc: 'Feeling, identifying, and changing spatial relations. Strengthened by wooden train tracks, 3D puzzles, building blocks, and tangrams.' },
+      { title: 'Bodily-kinesthetic', cn: '肢体协调', color: 'border-toy-sage bg-emerald-50/60', desc: 'Using limbs, torso, and fine motor control. Built through bead mazes, lacing beads, baby walkers, pull-along toys, and outdoor sandboxes.' },
+      { title: 'Intrapersonal', cn: '自我感知', color: 'border-toy-berry bg-purple-50/60', desc: 'Self-examination, confidence, focus, and self-discipline. Supported by independent problem-solving in puzzles and magnetic mazes.' },
+      { title: 'Interpersonal', cn: '社会交往', color: 'border-pink-400 bg-pink-50/60', desc: 'Getting along, sharing, and communicating with others. Fostered by collaborative play kitchens, ice cream carts, and board games.' },
+      { title: 'Naturalist', cn: '自然观察', color: 'border-wood bg-wood-light/50', desc: 'Identifying and classifying the natural environment. Inspired by farm/zoo/dinosaur puzzles, wooden textures, and outdoor mud kitchens.' },
+    ];
+
+    // --- State ---
+    let state = {
+      category: 'All',
+      subcategory: 'All',
+      search: '',
+      sort: 'default',
+      showCn: true,
+      cart: [], // { product, qty }
+      activeProduct: null
+    };
+
+    // --- DOM Elements ---
+    const els = {
+      categoryPills: document.getElementById('category-pills'),
+      subcategorySelect: document.getElementById('subcategory-select'),
+      sortSelect: document.getElementById('sort-select'),
+      catalogSearch: document.getElementById('catalog-search'),
+      navSearch: document.getElementById('nav-search'),
+      langToggle: document.getElementById('lang-toggle'),
+      productGrid: document.getElementById('product-grid'),
+      visibleCount: document.getElementById('visible-count'),
+      emptyState: document.getElementById('empty-state'),
+      resetFiltersBtn: document.getElementById('reset-filters-btn'),
+      statTotalProducts: document.getElementById('stat-total-products'),
+      intelligenceGrid: document.getElementById('intelligence-grid'),
+      // Modal
+      productModal: document.getElementById('product-modal'),
+      closeModalBtn: document.getElementById('close-modal-btn'),
+      modalVisual: document.getElementById('modal-visual'),
+      modalSkuBadge: document.getElementById('modal-sku-badge'),
+      modalIcon: document.getElementById('modal-icon'),
+      modalCatPill: document.getElementById('modal-cat-pill'),
+      modalNameEn: document.getElementById('modal-name-en'),
+      modalNameCn: document.getElementById('modal-name-cn'),
+      modalSku: document.getElementById('modal-sku'),
+      modalDims: document.getElementById('modal-dims'),
+      modalSubcat: document.getElementById('modal-subcat'),
+      modalAddBtn: document.getElementById('modal-add-btn'),
+      // Cart
+      openCartBtn: document.getElementById('open-cart-btn'),
+      heroOpenCart: document.getElementById('hero-open-cart'),
+      closeCartBtn: document.getElementById('close-cart-btn'),
+      cartDrawerOverlay: document.getElementById('cart-drawer-overlay'),
+      cartDrawer: document.getElementById('cart-drawer'),
+      cartItemsContainer: document.getElementById('cart-items-container'),
+      cartBadge: document.getElementById('cart-badge'),
+      cartTotalSkus: document.getElementById('cart-total-skus'),
+      copyInquiryBtn: document.getElementById('copy-inquiry-btn'),
+      clearCartBtn: document.getElementById('clear-cart-btn'),
+      toast: document.getElementById('toast'),
+      toastMsg: document.getElementById('toast-msg')
+    };
+
+    // --- Toast Helper ---
+    let toastTimer;
+    function showToast(msg) {
+      els.toastMsg.textContent = msg;
+      els.toast.classList.remove('hidden');
+      els.toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.add('hidden');
+        els.toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // --- Render Category Pills ---
+    function renderCategoryPills() {
+      const catKeys = Object.keys(CATEGORIES);
+      els.categoryPills.innerHTML = catKeys.map(key => {
+        const meta = CATEGORIES[key];
+        const isActive = state.category === key;
+        const count = key === 'All' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === key).length;
+        return `
+          <button
+            data-cat="${key}"
+            class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 border ${
+              isActive
+                ? `${meta.color} border-transparent shadow-md`
+                : 'bg-cream text-slate-deep/80 border-wood/20 hover:bg-wood-light/60'
+            }"
+          >
+            <span>${meta.label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${isActive ? 'bg-white/25' : 'bg-white'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          state.subcategory = 'All';
+          renderCategoryPills();
+          renderSubcategoryOptions();
+          renderProducts();
+        });
+      });
+    }
+
+    // --- Render Subcategory Dropdown ---
+    function renderSubcategoryOptions() {
+      const filtered = state.category === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.cat === state.category);
+      const subcats = [...new Set(filtered.map(p => p.subcat))];
+      els.subcategorySelect.innerHTML = `<option value="All">All Subcategories (${subcats.length})</option>` +
+        subcats.map(s => `<option value="${s}" ${state.subcategory === s ? 'selected' : ''}>${s}</option>`).join('');
+    }
+
+    // --- Filter & Sort Products ---
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter(p => {
+        if (state.category !== 'All' && p.cat !== state.category) return false;
+        if (state.subcategory !== 'All' && p.subcat !== state.subcategory) return false;
+        if (q) {
+          return (
+            p.sku.toLowerCase().includes(q) ||
+            p.nameEn.toLowerCase().includes(q) ||
+            p.nameCn.toLowerCase().includes(q) ||
+            p.subcat.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      });
+
+      if (state.sort === 'sku-asc') {
+        list.sort((a, b) => a.sku.localeCompare(b.sku));
+      } else if (state.sort === 'name-asc') {
+        list.sort((a, b) => a.nameEn.localeCompare(b.nameEn));
+      }
+      return list;
+    }
+
+    // --- Render Products Grid ---
+    function renderProducts() {
+      const list = getFilteredProducts();
+      els.visibleCount.textContent = list.length;
+
+      if (list.length === 0) {
+        els.productGrid.innerHTML = '';
+        els.emptyState.classList.remove('hidden');
+        return;
+      }
+      els.emptyState.classList.add('hidden');
+
+      els.productGrid.innerHTML = list.map(p => {
+        const meta = CATEGORIES[p.cat] || CATEGORIES['All'];
+        const inCart = state.cart.some(item => item.product.sku === p.sku);
+        return `
+          <article class="group bg-white rounded-3xl border border-wood/20 shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 overflow-hidden flex flex-col">
+            <!-- Visual Header -->
+            <div data-open-sku="${p.sku}" class="cursor-pointer relative h-36 bg-gradient-to-br ${meta.bg} flex items-center justify-center p-4 overflow-hidden">
+              <div class="absolute inset-0 opacity-10 wood-pattern"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-deep/90 text-white font-mono text-[11px] font-bold shadow-sm">
+                ${p.sku}
+              </span>
+              <div class="text-white/90 group-hover:scale-110 transition-transform duration-300">
+                ${meta.icon}
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <div class="mb-2">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide ${meta.badge}">
+                  ${meta.label}
+                </span>
+              </div>
+
+              <h3 data-open-sku="${p.sku}" class="cursor-pointer font-display font-bold text-slate-deep text-base leading-snug group-hover:text-toy-coral transition-colors">
+                ${p.nameEn}
+              </h3>
+
+              ${state.showCn ? `<p class="text-xs text-slate-deep/60 mt-1">${p.nameCn}</p>` : ''}
+
+              <div class="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-wood/15">
+                <div class="text-[11px] text-slate-deep/70 font-medium truncate" title="${p.dims}">
+                  <span class="text-slate-deep/40">Size:</span> ${p.dims}
+                </div>
+                <button
+                  data-add-sku="${p.sku}"
+                  class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    inCart
+                      ? 'bg-toy-teal text-white'
+                      : 'bg-cream text-slate-deep hover:bg-slate-deep hover:text-white border border-wood/25'
+                  }"
+                >
+                  ${inCart ? '✓ Added' : '+ Inquiry'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach listeners
+      document.querySelectorAll('[data-open-sku]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.dataset.openSku));
+      });
+      document.querySelectorAll('[data-add-sku]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(btn.dataset.addSku);
+        });
+      });
+    }
+
+    // --- Modal Logic ---
+    function openModal(sku) {
+      const p = PRODUCTS.find(x => x.sku === sku);
+      if (!p) return;
+      state.activeProduct = p;
+      const meta = CATEGORIES[p.cat];
+
+      els.modalVisual.className = `h-44 flex items-center justify-center relative bg-gradient-to-br ${meta.bg}`;
+      els.modalSkuBadge.textContent = p.sku;
+      els.modalIcon.innerHTML = meta.icon;
+      els.modalCatPill.className = `inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider mb-2 ${meta.badge}`;
+      els.modalCatPill.textContent = meta.label;
+      els.modalNameEn.textContent = p.nameEn;
+      els.modalNameCn.textContent = p.nameCn;
+      els.modalSku.textContent = p.sku;
+      els.modalDims.textContent = p.dims;
+      els.modalSubcat.textContent = p.subcat;
+
+      els.productModal.classList.remove('hidden');
+      els.productModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      els.productModal.classList.add('hidden');
+      els.productModal.classList.remove('flex');
+    }
+
+    // --- Inquiry Cart Logic ---
+    function addToCart(sku) {
+      const p = PRODUCTS.find(x => x.sku === sku);
+      if (!p) return;
+      const existing = state.cart.find(item => item.product.sku === sku);
+      if (existing) {
+        existing.qty += 1;
+        showToast(`Increased quantity for ${p.sku}`);
+      } else {
+        state.cart.push({ product: p, qty: 1 });
+        showToast(`Added ${p.sku} to Inquiry List`);
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function updateQty(sku, delta) {
+      const idx = state.cart.findIndex(item => item.product.sku === sku);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      els.cartBadge.textContent = totalItems;
+      els.cartTotalSkus.textContent = state.cart.length;
+
+      if (state.cart.length === 0) {
+        els.cartItemsContainer.innerHTML = `
+          <div class="text-center py-12 text-slate-deep/50">
+            <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <p class="font-semibold text-sm">Your inquiry list is empty</p>
+            <p class="text-xs mt-1">Click "+ Inquiry" on any toy to build a quote request.</p>
+          </div>
+        `;
+        return;
+      }
+
+      els.cartItemsContainer.innerHTML = state.cart.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border border-wood/20 shadow-xs flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-mono text-xs font-bold text-toy-coral">${item.product.sku}</div>
+            <div class="font-semibold text-sm text-slate-deep truncate">${item.product.nameEn}</div>
+            <div class="text-[11px] text-slate-deep/55">${item.product.dims}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-qty-sku="${item.product.sku}" data-delta="-1" class="w-7 h-7 rounded-lg bg-cream hover:bg-wood-light text-slate-deep font-bold text-sm flex items-center justify-center">-</button>
+            <span class="w-7 text-center text-sm font-bold">${item.qty}</span>
+            <button data-qty-sku="${item.product.sku}" data-delta="1" class="w-7 h-7 rounded-lg bg-cream hover:bg-wood-light text-slate-deep font-bold text-sm flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-qty-sku]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateQty(btn.dataset.qtySku, parseInt(btn.dataset.delta, 10));
+        });
+      });
+    }
+
+    function openCart() {
+      els.cartDrawerOverlay.classList.remove('hidden');
+      setTimeout(() => {
+        els.cartDrawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeCart() {
+      els.cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        els.cartDrawerOverlay.classList.add('hidden');
+      }, 280);
+    }
+
+    function copyInquiryList() {
+      if (state.cart.length === 0) {
+        showToast('Your inquiry list is empty!');
+        return;
+      }
+      const lines = [
+        'ACOOLTOYS.COM - 2026 Product Inquiry List',
+        'To: info@zjxinyun.com',
+        '------------------------------------------',
+        ...state.cart.map(i => `${i.product.sku} | ${i.product.nameEn} (${i.product.nameCn}) | ${i.product.dims} | Qty: ${i.qty}`),
+        '------------------------------------------',
+        `Total Unique SKUs: ${state.cart.length}`
+      ];
+      const text = lines.join('\n');
+
+      // Fallback copy using execCommand for iframe compatibility
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Formatted inquiry list copied!');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- Render 8 Multiple Intelligences ---
+    function renderIntelligences() {
+      els.intelligenceGrid.innerHTML = INTELLIGENCES.map((intel, i) => `
+        <button data-intel-idx="${i}" class="intel-card text-left p-5 rounded-2xl border-l-4 ${intel.color} border border-wood/15 hover:shadow-md transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-slate-deep text-sm sm:text-base">${intel.title}</h3>
+            <span class="text-xs font-semibold text-slate-deep/50">${intel.cn}</span>
+          </div>
+          <p class="intel-desc text-xs text-slate-deep/75 leading-relaxed mt-2.5 hidden">${intel.desc}</p>
+          <div class="intel-hint text-[11px] font-semibold text-wood-dark mt-2">Click to expand →</div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.intel-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const desc = card.querySelector('.intel-desc');
+          const hint = card.querySelector('.intel-hint');
+          const isHidden = desc.classList.contains('hidden');
+          desc.classList.toggle('hidden');
+          hint.textContent = isHidden ? 'Click to collapse ↑' : 'Click to expand →';
+        });
+      });
+    }
+
+    // --- Sync Search Inputs ---
+    function handleSearch(val) {
+      state.search = val;
+      if (els.catalogSearch.value !== val) els.catalogSearch.value = val;
+      if (els.navSearch.value !== val) els.navSearch.value = val;
+      renderProducts();
+    }
+
+    // --- Event Listeners ---
+    els.catalogSearch.addEventListener('input', e => handleSearch(e.target.value));
+    els.navSearch.addEventListener('input', e => handleSearch(e.target.value));
+    els.subcategorySelect.addEventListener('change', e => {
+      state.subcategory = e.target.value;
+      renderProducts();
+    });
+    els.sortSelect.addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderProducts();
+    });
+    els.langToggle.addEventListener('click', () => {
+      state.showCn = !state.showCn;
+      els.langToggle.textContent = state.showCn ? 'EN+CN' : 'EN';
+      renderProducts();
+    });
+    els.resetFiltersBtn.addEventListener('click', () => {
+      state.category = 'All';
+      state.subcategory = 'All';
+      state.search = '';
+      state.sort = 'default';
+      els.catalogSearch.value = '';
+      els.navSearch.value = '';
+      els.sortSelect.value = 'default';
+      renderCategoryPills();
+      renderSubcategoryOptions();
+      renderProducts();
+    });
+
+    // Modal
+    els.closeModalBtn.addEventListener('click', closeModal);
+    els.productModal.addEventListener('click', e => {
+      if (e.target === els.productModal) closeModal();
+    });
+    els.modalAddBtn.addEventListener('click', () => {
+      if (state.activeProduct) addToCart(state.activeProduct.sku);
+    });
+
+    // Cart Drawer
+    els.openCartBtn.addEventListener('click', openCart);
+    els.heroOpenCart.addEventListener('click', openCart);
+    els.closeCartBtn.addEventListener('click', closeCart);
+    els.cartDrawerOverlay.addEventListener('click', e => {
+      if (e.target === els.cartDrawerOverlay) closeCart();
+    });
+    els.copyInquiryBtn.addEventListener('click', copyInquiryList);
+    els.clearCartBtn.addEventListener('click', () => {
+      state.cart = [];
+      updateCartUI();
+      renderProducts();
+      showToast('Inquiry list cleared');
+    });
+
+    // --- Init ---
+    els.statTotalProducts.textContent = PRODUCTS.length;
+    renderCategoryPills();
+    renderSubcategoryOptions();
+    renderProducts();
+    renderIntelligences();
+    updateCartUI();
+  </script>
+</body>
+</html>
