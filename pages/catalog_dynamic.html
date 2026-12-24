@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ACooLToy product categories and downloadable catalogues.">
+  <title>Catalog | ACooLToy</title>
+  <link rel="stylesheet" href="/assets/fonts/cedef82513a6ef137f02f134ab85f339.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/components.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'slate-deep': '#0f172a',
+            'toy-coral': '#f5924c',
+            'toy-indigo': '#4f46e5',
+            'toy-amber': '#facc15',
+            'toy-sage': '#10b981',
+            'toy-berry': '#9333ea',
+            'toy-teal': '#0d9488',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+
+<body class="bg-cream text-slate-deep antialiased selection:bg-wood/30 selection:text-slate-deep">
+
+<div id="header-placeholder"></div>
+
+<main class="container main-content">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 bg-slate-deep text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium transition-all duration-300">
+    <svg class="w-5 h-5 text-toy-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+<!--<!~~ Sticky Header ~~>
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-wood/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        <!~~ Logo ~~>
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-wood to-wood-dark flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display font-extrabold text-lg md:text-xl tracking-tight text-slate-deep">ACOOL<span class="text-toy-coral">TOYS</span></div>
+            <div class="text-[10px] font-semibold uppercase tracking-widest text-wood-dark">2026 Catalog</div>
+          </div>
+        </a>
+
+        <!~~ Desktop Quick-Jump Links ~~>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-deep/80">
+          <a href="#catalog" class="hover:text-toy-coral transition-colors">Catalog</a>
+          <a href="#intelligences" class="hover:text-toy-teal transition-colors">8 Intelligences</a>
+          <a href="#safety" class="hover:text-toy-sage transition-colors">Safety & Quality</a>
+          <a href="#contact" class="hover:text-toy-indigo transition-colors">Contact</a>
+        </nav>
+
+        <!~~ Search & Actions ~~>
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 justify-end max-w-md">
+          <div class="relative flex-1 max-w-[240px] hidden sm:block">
+            <svg class="w-4 h-4 text-slate-deep/40 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              id="nav-search"
+              type="text"
+              placeholder="Search SKU or name..."
+              class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-wood/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:border-transparent transition-all placeholder:text-slate-deep/40"
+            />
+          </div>
+
+          <!~~ Bilingual Toggle ~~>
+          <button
+            id="lang-toggle"
+            class="px-3 py-2 rounded-xl bg-white border border-wood/30 text-xs font-bold text-slate-deep hover:bg-wood-light/60 transition-colors shrink-0"
+            title="Toggle English / Bilingual Display"
+          >
+            EN+CN
+          </button>
+
+          <!~~ Inquiry Cart Button ~~>
+          <button
+            id="open-cart-btn"
+            class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-deep text-white hover:bg-slate-deep/90 transition-all shadow-md shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span class="hidden md:inline text-sm font-semibold">Inquiry</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-toy-coral text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>-->
+
+<!--
+  <!~~ Hero Section ~~>
+  <section id="top" class="relative overflow-hidden wood-pattern border-b border-wood/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-wood-light text-wood-dark text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-toy-coral animate-pulse"></span>
+            Official 2026 Product Manual
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-deep tracking-tight leading-[1.1]">
+            Happy. <span class="text-toy-coral">Learning.</span> <span class="text-toy-teal">Growing.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-deep/75 max-w-2xl leading-relaxed">
+            Crafted with natural wood and certified non-toxic eco-friendly coatings. Discover our complete 2026 collection of educational wooden toys designed in North America and manufactured by Zhejiang Xinyun Wood Industry Group Co., Ltd.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#catalog" class="px-6 py-3.5 rounded-2xl bg-slate-deep text-white font-semibold text-sm hover:bg-toy-coral transition-colors shadow-lg shadow-slate-deep/10 flex items-center gap-2">
+              Explore Full Catalog
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+            <button id="hero-open-cart" class="px-6 py-3.5 rounded-2xl bg-white border border-wood/40 text-slate-deep font-semibold text-sm hover:bg-wood-light/50 transition-colors">
+              View Inquiry List
+            </button>
+          </div>
+
+          <!~~ Certifications Badges ~~>
+          <div class="pt-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-deep/50 mb-2.5">Global Safety & Compliance Certifications</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">ASTM F963</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">EN71</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-toy-sage shadow-xs">FSC Certified</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">ISO 9001 / 14001</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">BSCI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">ICTI</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-wood/25 text-[11px] font-bold text-slate-deep shadow-xs">GSV</span>
+            </div>
+          </div>
+        </div>
+
+        <!~~ Quick Stats Cards ~~>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-6 border border-wood/20 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-toy-coral/10 text-toy-coral flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </div>
+            <div class="font-display text-3xl font-extrabold text-slate-deep">6</div>
+            <div class="text-sm font-medium text-slate-deep/65 mt-1">Product Series</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-wood/20 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-2xl bg-toy-teal/10 text-toy-teal flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <div id="stat-total-products" class="font-display text-3xl font-extrabold text-slate-deep">200+</div>
+            <div class="text-sm font-medium text-slate-deep/65 mt-1">Wooden Toys & SKUs</div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-wood/20 shadow-sm hover:shadow-md transition-shadow col-span-2 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-toy-amber/20 text-wood-dark flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="font-display text-lg font-extrabold text-slate-deep">North America & Global</div>
+              <div class="text-sm text-slate-deep/65 mt-0.5">Vancouver, Canada HQ & Zhejiang Xinyun OEM Manufacturing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section> 
+-->
+
+  <!-- Main Interactive Catalog Section -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-display text-3xl font-extrabold text-slate-deep tracking-tight">2026 Product Catalog</h2>
+        <p class="text-slate-deep/65 mt-1 text-sm sm:text-base">Filter by series, subcategory, or search directly by SKU (e.g., <span class="font-mono text-xs bg-wood-light px-1.5 py-0.5 rounded">AC7648</span>, <span class="font-mono text-xs bg-wood-light px-1.5 py-0.5 rounded">DS2620</span>, <span class="font-mono text-xs bg-wood-light px-1.5 py-0.5 rounded">TQ-2055</span>).</p>
+      </div>
+      <button
+            id="open-cart-btn"
+            class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-deep text-white hover:bg-slate-deep/90 transition-all shadow-md shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span class="md:inline text-sm font-semibold">Inquire about </span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-green-500 text-white">0</span>
+            <span class="md:inline text-sm font-semibold">selected items.</span>
+      </button>
+      <div class="text-sm font-semibold text-wood-dark bg-white px-4 py-2 rounded-xl border border-wood/20 shadow-xs self-start md:self-auto">
+        Showing <span id="visible-count" class="text-slate-deep">0</span> items
+      </div>
+    </div>
+
+    <!-- Filter Controls Bar -->
+    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-wood/20 shadow-sm mb-8 space-y-4">
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Search, Subcategory, Sort Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2 border-t border-wood/15">
+        <div class="sm:col-span-5 relative">
+          <svg class="w-4 h-4 text-slate-deep/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input
+            id="catalog-search"
+            type="text"
+            placeholder="Search by SKU, English name, or 中文名称..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-cream border border-wood/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:bg-white transition-all"
+          />
+        </div>
+
+        <div class="sm:col-span-4">
+          <select
+            id="subcategory-select"
+            class="w-full px-3.5 py-2.5 text-sm bg-cream border border-wood/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:bg-white transition-all font-medium text-slate-deep"
+          >
+            <option value="All">All Subcategories</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-3 flex gap-2">
+          <select
+            id="sort-select"
+            class="w-full px-3.5 py-2.5 text-sm bg-cream border border-wood/25 rounded-xl focus:outline-none focus:ring-2 focus:ring-wood focus:bg-white transition-all font-medium text-slate-deep"
+          >
+            <option value="default">Default Order</option>
+            <option value="sku-asc">Sort by SKU (A–Z)</option>
+            <option value="name-asc">Sort by Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-dashed border-wood/40 mt-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-wood-light text-wood-dark flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="font-display text-xl font-bold text-slate-deep">No products found</h3>
+      <p class="text-slate-deep/60 text-sm mt-1">Try adjusting your search or clearing category filters.</p>
+      <button id="reset-filters-btn" class="mt-4 px-5 py-2 rounded-xl bg-slate-deep text-white text-sm font-semibold hover:bg-toy-coral transition-colors">
+        Reset All Filters
+      </button>
+    </div>
+  </main>
+<!--
+  <!~~ Howard Gardner's 8 Multiple Intelligences Section ~~>
+  <section id="intelligences" class="bg-white border-y border-wood/20 py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-toy-teal">Educational Philosophy</span>
+        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-slate-deep mt-2">Howard Gardner's 8 Multiple Intelligences</h2>
+        <p class="text-slate-deep/70 mt-3 text-sm sm:text-base">Every ACOOLTOY is purposefully engineered to nurture key areas of early childhood development. Click any card to learn more.</p>
+      </div>
+
+      <div id="intelligence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!~~ Populated by JS ~~>
+      </div>
+    </div>
+  </section>
+
+  <!~~ Quality & Safety Section ~~>
+  <section id="safety" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    <div class="bg-slate-deep text-white rounded-[2rem] p-8 md:p-12 lg:p-14 relative overflow-hidden shadow-xl">
+      <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-toy-teal/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-toy-coral/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-toy-amber text-xs font-bold uppercase tracking-wider">
+            Safety First Commitment
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-extrabold leading-tight">
+            Crafted with Care, Tested in Our Own Lab
+          </h2>
+          <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+            Zhejiang Xinyun Wood Industry Group invests heavily in independent physical and chemical testing facilities—ensuring every toy meets strict international safety regulations from raw lumber to finished coating.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">100% Contract Fulfillment</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">Heavy Metal Tested</span>
+            <span class="px-3 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">Rounded Edges</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-toy-sage/30 text-emerald-300 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base mb-1.5">Raw Material Control</h3>
+            <p class="text-xs text-white/70 leading-relaxed">Selected Northeast China birch, European beech, Thai rubberwood, and New Zealand pine paired with non-toxic, odorless eco-friendly paints.</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-toy-indigo/30 text-sky-300 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base mb-1.5">In-House Testing Lab</h3>
+            <p class="text-xs text-white/70 leading-relaxed">Dedicated physical and chemical testing instruments verify every batch for heavy metals, durability, and child safety before production.</p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl bg-toy-coral/30 text-orange-300 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-base mb-1.5">Global Standards</h3>
+            <p class="text-xs text-white/70 leading-relaxed">Fully compliant with EN71 (EU), ASTM F963 (USA), FSC forestry standards, ISO 9001/14001/OHSAS18001, BSCI, ICTI, and GSV.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+-->
+  <!-- Footer -->
+  
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-deep/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-wood/20 animate-fade-in">
+      <div id="modal-visual" class="h-44 flex items-center justify-center relative">
+        <button id="close-modal-btn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 text-slate-deep hover:bg-white flex items-center justify-center shadow-md transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <span id="modal-sku-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-deep text-white font-mono text-xs font-bold shadow-md"></span>
+        <div id="modal-icon" class="text-white/95"></div>
+      </div>
+      <div class="p-6 sm:p-7 space-y-4">
+        <div>
+          <div id="modal-cat-pill" class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider mb-2"></div>
+          <h3 id="modal-name-en" class="font-display text-2xl font-extrabold text-slate-deep leading-tight"></h3>
+          <p id="modal-name-cn" class="text-base text-slate-deep/65 mt-0.5"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-cream p-4 rounded-2xl border border-wood/15 text-sm">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">SKU / Model</div>
+            <div id="modal-sku" class="font-mono font-bold text-slate-deep mt-0.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">Dimensions</div>
+            <div id="modal-dims" class="font-semibold text-slate-deep mt-0.5"></div>
+          </div>
+          <div class="col-span-2 pt-2 border-t border-wood/15">
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">Subcategory</div>
+            <div id="modal-subcat" class="font-medium text-slate-deep mt-0.5"></div>
+          </div>
+          <div class="col-span-2 pt-2 border-t border-wood/15">
+            <div class="text-[11px] font-bold uppercase text-slate-deep/50">Description</div>
+            <div id="modal-description" class="text-slate-deep mt-0.5"></div>
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button id="modal-add-btn" class="flex-1 py-3 px-5 rounded-xl bg-slate-deep text-white font-semibold text-sm hover:bg-toy-coral transition-colors shadow-md flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add to Inquiry List
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Cart Drawer -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-slate-deep/50 backdrop-blur-xs">
+    <div id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col border-l border-wood/20 transform translate-x-full transition-transform duration-300">
+      <div class="p-5 bg-white border-b border-wood/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg font-extrabold text-slate-deep">Inquiry / Quote List</h3>
+          <p class="text-xs text-slate-deep/60">Email directly to <span class="font-semibold text-toy-coral">info@zjxinyun.com</span></p>
+        </div>
+        <button id="close-cart-btn" class="w-9 h-9 rounded-xl bg-cream hover:bg-wood-light text-slate-deep flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="p-5 bg-white border-t border-wood/20 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-deep/70">Total Unique SKUs</span>
+          <span id="cart-total-skus" class="font-bold text-slate-deep">0</span>
+        </div>
+        <button id="copy-inquiry-btn" class="w-full py-3 rounded-xl bg-toy-teal text-white font-semibold text-sm hover:bg-toy-teal/90 transition-colors shadow-md flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          Copy Formatted Inquiry List
+        </button>
+        <div class="flex gap-2">
+          <a id="mailto-inquiry-btn" href="mailto:info@zjxinyun.com?subject=ACOOLTOY%202026%20Catalog%20Inquiry" class="flex-1 py-2.5 rounded-xl bg-slate-deep text-white font-semibold text-xs text-center hover:bg-slate-deep/90 transition-colors">
+            Open Email App
+          </a>
+          <button id="clear-cart-btn" class="px-4 py-2.5 rounded-xl border border-wood/30 text-slate-deep/70 hover:text-toy-coral hover:border-toy-coral font-semibold text-xs transition-colors">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+
+<!-- JavaScript Application -->
+<script src="/assets/js/catalog_dynamic.js" defer></script>
+</body>
+</html>

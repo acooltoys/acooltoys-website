@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Verbal-linguistic",
+    "cn": "语言智能",
+    "color": "border-toy-coral bg-orange-50/60",
+    "desc": "Refers to the ability of listening, speaking, reading, and talking. Encouraged through role-play kitchens, dollhouses, and alphabet puzzles."
+  },
+  {
+    "title": "Musical-rhythmic",
+    "cn": "音乐感知",
+    "color": "border-toy-amber bg-amber-50/60",
+    "desc": "Sensitivity to rhythm, tone, sound, and melody. Developed through our animal xylophones, pounding benches, and music box activity cubes."
+  },
+  {
+    "title": "Logical-mathematical",
+    "cn": "逻辑数理",
+    "color": "border-toy-indigo bg-sky-50/60",
+    "desc": "Calculation, logical inference, and whole-part relationships. Nurtured by abacus frames, counting stackers, fraction boards, and chess."
+  },
+  {
+    "title": "Visual-spatial",
+    "cn": "空间思维",
+    "color": "border-toy-teal bg-teal-50/60",
+    "desc": "Feeling, identifying, and changing spatial relations. Strengthened by wooden train tracks, 3D puzzles, building blocks, and tangrams."
+  },
+  {
+    "title": "Bodily-kinesthetic",
+    "cn": "肢体协调",
+    "color": "border-toy-sage bg-emerald-50/60",
+    "desc": "Using limbs, torso, and fine motor control. Built through bead mazes, lacing beads, baby walkers, pull-along toys, and outdoor sandboxes."
+  },
+  {
+    "title": "Intrapersonal",
+    "cn": "自我感知",
+    "color": "border-toy-berry bg-purple-50/60",
+    "desc": "Self-examination, confidence, focus, and self-discipline. Supported by independent problem-solving in puzzles and magnetic mazes."
+  },
+  {
+    "title": "Interpersonal",
+    "cn": "社会交往",
+    "color": "border-pink-400 bg-pink-50/60",
+    "desc": "Getting along, sharing, and communicating with others. Fostered by collaborative play kitchens, ice cream carts, and board games."
+  },
+  {
+    "title": "Naturalist",
+    "cn": "自然观察",
+    "color": "border-wood bg-wood-light/50",
+    "desc": "Identifying and classifying the natural environment. Inspired by farm/zoo/dinosaur puzzles, wooden textures, and outdoor mud kitchens."
+  }
+]
